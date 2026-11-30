@@ -92,12 +92,13 @@ export function FaqExplorer({ faqs, topics }: { faqs: Faq[]; topics: FaqTopic[] 
         <div className="grid gap-12 lg:grid-cols-[1fr_360px] lg:gap-16">
           {/* content-start: a short list stacks at the top instead of spreading to the help card's height */}
           <div className="grid content-start gap-12">
-            {topics.map((t) => {
+            {/* Categories first, then the questions without one (no heading) */}
+            {[...topics, { id: '', name: '' }].map((t) => {
               const items = faqs.filter((f) => f.topic === t.id && visible.has(f));
               if (!items.length) return null;
               return (
                 <section key={t.id}>
-                  <h2 className="mb-2 text-xs tracking-[0.14em] text-muted uppercase">{t.name}</h2>
+                  {t.name && <h2 className="mb-2 text-xs tracking-[0.14em] text-muted uppercase">{t.name}</h2>}
                   {items.map((f) => (
                     <FaqItem key={f.id} f={f} forceOpen={!!term} />
                   ))}

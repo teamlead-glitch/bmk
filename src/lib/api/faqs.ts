@@ -5,13 +5,11 @@ import type { Faq, FaqTopic } from '@/types/faq';
 
 /* ---------- FAQ (CMS: GET /v1/faqs) ---------- */
 // { data: { categories: [{ id, name, faqs: [{ id, question, answer }] }], uncategorized: [...] } }
-// Each category becomes a topic; uncategorized questions go under "General", last.
+// Each category becomes a topic; uncategorized questions have no topic: they show only under "All", last.
 
 type CmsFaq = { id?: number | string; question?: string; answer?: string };
 type CmsFaqCategory = { id?: number | string; name?: string; faqs?: CmsFaq[] };
 type CmsFaqs = { categories?: CmsFaqCategory[]; uncategorized?: CmsFaq[] };
-
-const GENERAL_TOPIC: FaqTopic = { id: 'general', name: 'General' };
 
 function toFaq(f: CmsFaq, topic: string): Faq | null {
   const q = String(f.question ?? '').trim();
@@ -33,10 +31,6 @@ export const getFaqs = cache(async (): Promise<{ faqs: Faq[]; topics: FaqTopic[]
     topics.push(topic);
     faqs.push(...items);
   }
-  const general = (data?.uncategorized ?? []).map((f) => toFaq(f, GENERAL_TOPIC.id)).filter((f): f is Faq => !!f);
-  if (general.length) {
-    topics.push(GENERAL_TOPIC);
-    faqs.push(...general);
-  }
+  faqs.push(...(data?.uncategorized ?? []).map((f) => toFaq(f, '')).filter((f): f is Faq => !!f));
   return { faqs, topics };
 });
