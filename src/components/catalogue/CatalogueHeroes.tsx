@@ -64,7 +64,8 @@ export function BrandHero({ data, selected, url, total }: { data: CmsListingData
             <div className="rounded-xl bg-white px-4 py-4">
               <BrandMark brand={b} className="h-[42px]" />
             </div>
-            <h1 className="t-display">{b.name}</h1>
+            {/* The logo names the brand; the H1 stays for search engines and screen readers */}
+            <h1 className="sr-only">{b.name}</h1>
             {b.intro && <p className="t-body text-white/75">{b.intro}</p>}
             {total > 0 && (
               <dl className="flex gap-12">

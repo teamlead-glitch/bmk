@@ -136,10 +136,13 @@ export function BrandsCarousel({ brands, filters }: { brands: PartnerBrand[]; fi
                   </span>
                 )}
                 <div className="flex w-full flex-col gap-3">
-                  <h3 className="text-[32px] leading-8 font-semibold">{b.name}</h3>
+                  {/* The logo names the brand; the heading stays for search engines and screen readers */}
+                  <h3 className="sr-only">{b.name}</h3>
                   {b.intro && <p className="t-body line-clamp-5 text-black/50">{b.intro}</p>}
                   <Link href={href(`/brand/${b.slug}`)} className="brand-cta mt-3">
-                    {b.name} Products
+                    <span>
+                      View Products<span className="sr-only">: {b.name}</span>
+                    </span>
                     <Arrow />
                   </Link>
                 </div>
