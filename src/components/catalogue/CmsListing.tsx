@@ -20,7 +20,8 @@ import type { CmsListingData, CountedOption } from '@/types/listing';
 // visitor scrolls (infinite scroll), with "Load more" kept as the fallback. The unfiltered
 // first page comes with the server HTML.
 
-const SORT_API = { latest: 'latest', az: 'name_asc' } as const;
+// "default": the order arranged in the admin's Product module (drag and drop); the URL leaves it out
+const SORT_API = { default: 'default', latest: 'latest', az: 'name_asc' } as const;
 type SortKey = keyof typeof SORT_API;
 
 const known = (ids: string[], options: CountedOption[]) => ids.filter((id) => options.some((o) => o.id === id));
@@ -42,9 +43,10 @@ export function CmsListing({ data, query = NO_FILTERS }: { data: CmsListingData;
   const cats = known(queryList(query.get('cat')), data.categories);
   const selC = all ? cats : brand ? cats.slice(0, 1) : [];
   const selB = brand ? [] : known(queryList(query.get('brand')), data.brands);
-  const sort: SortKey = query.get('sort') === 'az' ? 'az' : 'latest';
+  const sortParam = query.get('sort');
+  const sort: SortKey = sortParam === 'latest' || sortParam === 'az' ? sortParam : 'default';
   const pages = Math.min(MAX_LISTING_PAGES, Math.max(1, parseInt(query.get('page') || '1', 10) || 1));
-  const keep = { cat: selC, brand: selB, sort: sort === 'latest' ? '' : sort };
+  const keep = { cat: selC, brand: selB, sort: sort === 'default' ? '' : sort };
   const url = (o: Record<string, string | number | string[]> = {}) => href(path, { ...keep, ...o });
   const toggle = (key: 'cat' | 'brand', id: string) => {
     const cur = key === 'cat' ? selC : selB;
@@ -57,7 +59,7 @@ export function CmsListing({ data, query = NO_FILTERS }: { data: CmsListingData;
     brand: brand ? brand.slug : [...selB].sort().join(','),
     sort: SORT_API[sort],
     pages,
-    seedKey: `${category?.slug ?? ''}|${brand?.slug ?? ''}|latest`,
+    seedKey: `${category?.slug ?? ''}|${brand?.slug ?? ''}|default`,
     seed: data.first,
   });
 
@@ -93,7 +95,8 @@ export function CmsListing({ data, query = NO_FILTERS }: { data: CmsListingData;
   const sortSelect = (
     <label className="select">
       <span className="sr-only">Sort by</span>
-      <select value={sort} aria-label="Sort by" onChange={(e) => router.push(url({ sort: e.target.value === 'latest' ? '' : e.target.value, page: '' }), { scroll: false })}>
+      <select value={sort} aria-label="Sort by" onChange={(e) => router.push(url({ sort: e.target.value === 'default' ? '' : e.target.value, page: '' }), { scroll: false })}>
+        <option value="default">Sort: Default</option>
         <option value="latest">Sort: Latest</option>
         <option value="az">Sort: A–Z</option>
       </select>

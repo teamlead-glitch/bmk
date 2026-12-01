@@ -2,8 +2,8 @@ import type { BrandColor, CardProduct } from '@/types/catalogue';
 
 /* ---------- CMS listings: All products, category and brand pages (GET /v1/products, /v1/categories, /v1/brands) ---------- */
 
-/** Product sort the CMS understands */
-export type ProductSort = 'latest' | 'name_asc' | 'name_desc';
+/** Product sort the CMS understands ("default": the order arranged in the admin, drag and drop) */
+export type ProductSort = 'default' | 'latest' | 'name_asc' | 'name_desc';
 
 /** One page of products from GET /v1/products */
 export interface ProductPage {
@@ -53,6 +53,6 @@ export interface CmsListingData {
   categories: CountedOption[];
   /** Brands with products on this page (Brand filter; empty on a brand page) */
   brands: CountedOption[];
-  /** First page, unfiltered, latest first: in the server HTML */
+  /** First page, unfiltered, in the admin order (sort "default"): in the server HTML */
   first: ProductPage;
 }

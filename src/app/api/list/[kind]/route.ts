@@ -8,9 +8,9 @@ import type { ProductSort } from '@/types/listing';
 // edge for a minute. The data comes from the CMS through the shared cache (src/lib/api/).
 // Browser helper: listGet(kind, params) in src/services/list-api.ts.
 //
-//   products  ?category=a,b&brand=c,d&sort=latest|name_asc|name_desc&page=2   (GET /v1/products)
+//   products  ?category=a,b&brand=c,d&sort=default|latest|name_asc|name_desc&page=2   (GET /v1/products)
 
-const SORTS: ProductSort[] = ['latest', 'name_asc', 'name_desc'];
+const SORTS: ProductSort[] = ['default', 'latest', 'name_asc', 'name_desc'];
 const MAX_SLUGS = 20;
 
 /** "a,b" -> ["a","b"]; null when there are too many or one isn't a slug */
@@ -28,7 +28,7 @@ const KINDS: Record<string, (q: URLSearchParams) => Promise<NextResponse>> = {
     if (!categories) return bad('invalid category');
     const brands = slugs(q.get('brand'));
     if (!brands) return bad('invalid brand');
-    const sort = (q.get('sort') || 'latest') as ProductSort;
+    const sort = (q.get('sort') || 'default') as ProductSort;
     if (!SORTS.includes(sort)) return bad('invalid sort');
     const page = Number(q.get('page') || '1');
     if (!Number.isInteger(page) || page < 1 || page > MAX_LISTING_PAGES) return bad('invalid page');

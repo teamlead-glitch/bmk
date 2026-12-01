@@ -9,7 +9,7 @@ import type { CmsListingData, CountedOption } from '@/types/listing';
 
 /* ---------- Product listings: All products, category and brand pages ---------- */
 // The page data around the product list: the category or brand record, the filters and
-// tabs with their counts, and the first page of products (in the server HTML).
+// tabs with their counts, and the first page of products in the admin order (in the server HTML).
 
 /** Brand filter: brands with products (in one category, or anywhere), with their count */
 async function brandOptions(category?: string): Promise<CountedOption[]> {
@@ -27,7 +27,7 @@ async function categoryOptions(keep?: string): Promise<CountedOption[]> {
 
 /** /products: every product, with Category and Brand filters. CMS down -> error.tsx. */
 export const getAllProductsPage = cache(async (): Promise<CmsListingData> => {
-  const [categories, brandsList, first] = await Promise.all([categoryOptions(), brandOptions(), getProducts({ page: 1 })]);
+  const [categories, brandsList, first] = await Promise.all([categoryOptions(), brandOptions(), getProducts({ sort: 'default', page: 1 })]);
   return { kind: 'all', category: null, brand: null, categories, brands: brandsList, first };
 });
 
@@ -43,7 +43,7 @@ export const getCategoryPage = cache(async (slug: string, preview?: string): Pro
   const moved = getRedirectSlug(slug, current);
   if (moved) return { redirect: moved };
 
-  const [categories, brandsList, first] = await Promise.all([categoryOptions(current), brandOptions(current), getProducts({ category: current, page: 1 })]);
+  const [categories, brandsList, first] = await Promise.all([categoryOptions(current), brandOptions(current), getProducts({ category: current, sort: 'default', page: 1 })]);
 
   return {
     kind: 'category',
@@ -75,7 +75,7 @@ export const getBrandPage = cache(async (slug: string, preview?: string): Promis
   // Category tabs: the brand's categories, with its product count in each
   const cats = (b.categories ?? []).filter((c) => isSlug(text(c.slug)) && text(c.title));
   const [first, counts] = await Promise.all([
-    getProducts({ brands: [current], page: 1 }),
+    getProducts({ brands: [current], sort: 'default', page: 1 }),
     Promise.all(cats.map((c) => getProducts({ category: text(c.slug), brands: [current], perPage: 1 }).then((r) => r.total))),
   ]);
   const name = text(b.name) || current;
