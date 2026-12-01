@@ -1,11 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- decorative SVGs and CMS images */
 import Link from 'next/link';
-import { Arrow } from '@/components/common/Arrow';
+import type { CSSProperties } from 'react';
+import { Arrow, ArrowMask } from '@/components/common/Arrow';
 import { HeroMotion } from '@/components/home/hero/HeroMotion';
 import { HeroSlider } from '@/components/home/hero/HeroSlider';
 import { HeroYouTube } from '@/components/home/hero/HeroYouTube';
 import { href } from '@/lib/routes';
-import type { HeroSlide, HomeBanner } from '@/types/home';
+import type { HeroColors, HeroSlide, HomeBanner } from '@/types/home';
 
 // White gradient that pulls up from the bottom as the hero scrolls out (Figma node 41:18061)
 const FADE =
@@ -35,14 +36,26 @@ function HeroMedia({ banner }: { banner: HomeBanner }) {
   return null;
 }
 
-/** "Partner With Us": the scroll timeline turns it dark as the white fade rises */
+/** "Partner With Us": the scroll timeline turns it dark as the white fade rises (the arrow follows the text colour) */
 function PartnerButton() {
   return (
     <a href="#contact" className="hero-partner btn btn-outline-light" data-anchor-scroll>
-      Partner With Us <Arrow tone="white" />
+      Partner With Us <ArrowMask />
     </a>
   );
 }
+
+/** The slide's text colours as CSS variables (globals.css .hero-title, .hero-copy, .hero-cta, .hero-partner);
+ *  a colour not set in the admin leaves its variable out, so the design's colour applies */
+const heroVars = (c: HeroColors) =>
+  ({
+    '--hero-title': c.title,
+    '--hero-copy': c.tagline,
+    '--hero-btn': c.button,
+    '--hero-btn-hover': c.buttonHover,
+    '--hero-btn2': c.secondButton,
+    '--hero-btn2-hover': c.secondButtonHover,
+  }) as CSSProperties;
 
 /** Headline, copy and CTAs. Slides bring their own; the first slide's title is the page H1. */
 function HeroText({ slide, index, active }: { slide?: HeroSlide; index: number; active: boolean }) {
@@ -52,6 +65,7 @@ function HeroText({ slide, index, active }: { slide?: HeroSlide; index: number; 
     <div
       className={`hero-text flex flex-col items-start gap-5 [grid-area:1/1] sm:gap-6 ${active ? 'is-active' : ''}`}
       data-slide={slide ? index : undefined}
+      style={slide ? heroVars(slide.colors) : undefined}
       aria-hidden={active ? undefined : true}
       inert={!active}
     >
@@ -60,15 +74,15 @@ function HeroText({ slide, index, active }: { slide?: HeroSlide; index: number; 
       {/* z-20: buttons sit above the rising white fade */}
       <div className="hero-ctas relative z-20 flex flex-wrap gap-3 sm:gap-5">
         {!slide?.button ? (
-          <Link href={href('/products')} className="btn btn-dark">
+          <Link href={href('/products')} className="hero-cta btn btn-dark">
             Explore Our Products <Arrow />
           </Link>
         ) : slide.button.external ? (
-          <a href={slide.button.href} className="btn btn-dark" target="_blank" rel="noopener">
+          <a href={slide.button.href} className="hero-cta btn btn-dark" target="_blank" rel="noopener">
             {slide.button.text} <Arrow />
           </a>
         ) : (
-          <Link href={slide.button.href} className="btn btn-dark">
+          <Link href={slide.button.href} className="hero-cta btn btn-dark">
             {slide.button.text} <Arrow />
           </Link>
         )}
@@ -111,7 +125,7 @@ export function HeroSection({ years, banner }: { years: number; banner: HomeBann
               <img src="/assets/icons/badge-globe.svg" alt="" width={16} height={16} className="size-4" />
               {slides
                 ? slides.map((s, i) => (
-                    <span key={s.id} className="hero-badge-text" data-slide={i} hidden={i > 0}>
+                    <span key={s.id} className="hero-badge-text" data-slide={i} hidden={i > 0} style={{ color: s.colors.subtitle }}>
                       {s.subtitle ?? ''}
                     </span>
                   ))

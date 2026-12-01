@@ -16,8 +16,23 @@ export interface HeroSlide {
   subtitle?: string;
   tagline?: string;
   button?: { text: string; href: string; external: boolean };
+  colors: HeroColors;
   image: { src: string; alt: string };
   mobile?: { src: string; alt: string };
+}
+
+/** Text colours of a slide, picked in the admin; one left empty keeps the design's colour */
+export interface HeroColors {
+  title?: string;
+  tagline?: string;
+  /** Badge text */
+  subtitle?: string;
+  /** First button (the slide's own link) */
+  button?: string;
+  buttonHover?: string;
+  /** Second button ("Partner With Us") */
+  secondButton?: string;
+  secondButtonHover?: string;
 }
 
 /** Homepage "About BMK Group", from the CMS setting GET /v1/settings/about/home. */

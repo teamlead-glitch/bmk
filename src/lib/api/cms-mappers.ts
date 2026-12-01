@@ -32,6 +32,12 @@ export function cmsLink(url: unknown): { href: string; external: boolean } | nul
   return { href: abs, external: true };
 }
 
+/** A text colour picked in the admin ("#54dd22"); undefined when none or not a hex colour */
+export function hexColor(v: unknown): string | undefined {
+  const value = text(v);
+  return /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value) ? value.toLowerCase() : undefined;
+}
+
 /** Brand colour from the CMS ("#d12e2e"), with a black or white label colour that reads on it */
 export function brandColor(hex: unknown): BrandColor {
   const m = text(hex).match(/^#?([0-9a-f]{6})$/i);

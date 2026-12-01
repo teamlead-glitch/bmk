@@ -22,7 +22,8 @@ export function HeroMotion() {
 
     const ctx = gsap.context(() => {
       const partners = section.querySelectorAll('.hero-partner');
-      const partnerIcons = section.querySelectorAll('.hero-partner img');
+      // Start colour: the slide's own (admin "second button text"), else white
+      const partnerColor = (_: number, el: HTMLElement) => getComputedStyle(el).getPropertyValue('--hero-btn2').trim() || '#ffffff';
 
       // 0.3–0.7 watermark drifts up; 0.52–0.9 white gradient rises, CTAs dissolve
       // into it; 0.84 bottom edge sealed white (no seam on high-DPI).
@@ -46,8 +47,7 @@ export function HeroMotion() {
         .to('.hero-mark', { yPercent: -60, autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, 0.3)
         .fromTo('.hero-fade', { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, duration: 0.38, ease: 'power1.out' }, 0.52)
         .to('.hero-shade', { autoAlpha: 0, duration: 0.3, ease: 'power1.inOut' }, 0.5)
-        .fromTo(partners, { color: '#ffffff', borderColor: '#ffffff' }, { color: '#121212', borderColor: '#121212', duration: 0.22, ease: 'power1.inOut' }, 0.64)
-        .fromTo(partnerIcons, { filter: 'brightness(1)' }, { filter: 'brightness(0.07)', duration: 0.22, ease: 'power1.inOut' }, 0.64)
+        .fromTo(partners, { color: partnerColor, borderColor: '#ffffff' }, { color: '#121212', borderColor: '#121212', duration: 0.22, ease: 'power1.inOut' }, 0.64)
         .fromTo(media, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 6% 0%)', duration: 0.06 }, 0.84)
         .fromTo(section, { backgroundColor: '#121212' }, { backgroundColor: '#ffffff', duration: 0.06 }, 0.84);
 

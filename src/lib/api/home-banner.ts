@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { cmsLink, mediaUrl } from '@/lib/api/cms-mappers';
+import { cmsLink, hexColor, mediaUrl } from '@/lib/api/cms-mappers';
 import { serverGetData } from '@/lib/api/server-api';
 import type { HeroSlide, HomeBanner } from '@/types/home';
 
@@ -17,6 +17,10 @@ type CmsSlide = {
   subtitle?: string | null;
   tagline?: string | null;
   button?: { text?: string | null; url?: string | null } | null;
+  /** Hex colours, null when not set */
+  colors?: Partial<
+    Record<'title' | 'tagline' | 'subtitle' | 'button_text' | 'button_text_hover' | 'second_button_text' | 'second_button_text_hover', string | null>
+  > | null;
   images?: { web?: CmsImage; mobile?: CmsImage } | null;
 };
 type CmsHomeBanner = { display_type?: string; video?: string | null; video_url?: string | null; slides?: CmsSlide[] };
@@ -40,6 +44,15 @@ function toSlide(s: CmsSlide): HeroSlide | null {
     subtitle: String(s.subtitle ?? '').trim() || undefined,
     tagline: String(s.tagline ?? '').trim() || undefined,
     button: link && text ? { text, ...link } : undefined,
+    colors: {
+      title: hexColor(s.colors?.title),
+      tagline: hexColor(s.colors?.tagline),
+      subtitle: hexColor(s.colors?.subtitle),
+      button: hexColor(s.colors?.button_text),
+      buttonHover: hexColor(s.colors?.button_text_hover),
+      secondButton: hexColor(s.colors?.second_button_text),
+      secondButtonHover: hexColor(s.colors?.second_button_text_hover),
+    },
     image: { src, alt: String(s.images?.web?.alt ?? '').trim() },
     mobile: mobileSrc ? { src: mobileSrc, alt: String(s.images?.mobile?.alt ?? '').trim() } : undefined,
   };
