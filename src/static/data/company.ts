@@ -4,7 +4,8 @@ import type { EnquiryType } from '@/types/company';
 // Read it through @/lib/content (src/static/company-content.ts), never directly from pages.
 // Group locations and companies come from the CMS (src/lib/api/group-locations.ts).
 
-export const YEARS = 24; // agreed figure for the homepage ("24 Years of Experience & Trust")
+/** BMK Group's founding date (YYYY-MM-DD): the homepage "Years of Trust" go up by one on each anniversary */
+export const FOUNDED = '2002-11-17';
 
 export const enquiryTypes: EnquiryType[] = [
   { type: 'Distribution Enquiry', title: 'Regional Distribution Partnerships', text: 'Partner with us for territory-wide wholesale distribution of SEEKEN and TEAM Appliances.' },

@@ -150,7 +150,7 @@ export function HeroSection({ years, banner }: { years: number; banner: HomeBann
               <p className="text-base leading-5 font-medium">
                 Years of
                 <br />
-                Experience &amp; Trust
+                Trust
               </p>
             </div>
           </div>

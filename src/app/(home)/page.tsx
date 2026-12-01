@@ -36,7 +36,7 @@ export default async function HomePage() {
   return (
     <>
       <SmoothScroll />
-      <HeroSection years={company.YEARS} banner={banner} />
+      <HeroSection years={company.years} banner={banner} />
       <AboutSection about={about} />
       <PresenceSection locations={locations} />
       <BrandsSection partner={brands.partner} own={brands.own} filters={brands.filters} />
