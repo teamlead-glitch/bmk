@@ -5,9 +5,7 @@ import { JourneyRail } from '@/components/about/JourneyRail';
 import { Arrow } from '@/components/common/Arrow';
 import { BrandMark } from '@/components/common/BrandMark';
 import { MilestoneCard } from '@/components/common/MilestoneCard';
-import { KindTag, MapPlaceholder, OfficeMap } from '@/components/company/CompanyBits';
-import { MarkersMap } from '@/components/company/MarkersMap';
-import { companyMarkers, hasMarkersMap } from '@/lib/google-maps';
+import { KindTag } from '@/components/company/CompanyBits';
 import { hostLabel, href } from '@/lib/routes';
 import type { OwnBrand, PartnerBrand } from '@/types/brand';
 import type { CoreValue } from '@/types/about';
@@ -95,11 +93,9 @@ export function MissionValues({ mission, vision, values }: { mission: string; vi
 }
 
 /* ---------- Our companies: one card per location (CMS: group-locations) ---------- */
-// Company cards carry no contact details (those live on Contact Us); each button opens that office there
+// Company cards carry no contact details and no map (those live on Contact Us); each button opens that office there
 
 function LocationCard({ l, flip }: { l: GroupLocation; flip: boolean }) {
-  const embed = l.companies.find((e) => e.mapEmbed)?.mapEmbed ?? null;
-  const markers = companyMarkers(l.companies);
   return (
     <article id={`location-${l.id}`} className={`co-card ${flip ? 'is-flip' : ''} scroll-mt-40`}>
       {/* Alt texts from the admin (Group Locations: Background / Icon alt text) */}
@@ -123,16 +119,6 @@ function LocationCard({ l, flip }: { l: GroupLocation; flip: boolean }) {
             </Link>
           </section>
         ))}
-        <div className="mt-6">
-          {/* Live Google map with a marker per company (needs the API key), else the admin's embed, else the preview */}
-          {hasMarkersMap(markers) ? (
-            <MarkersMap markers={markers} label={l.city} className="aspect-[16/7]!" />
-          ) : embed ? (
-            <OfficeMap label={l.city} embed={embed} className="aspect-[16/7]!" />
-          ) : (
-            <MapPlaceholder label={l.city} className="aspect-[16/7]" pins={l.companies.length} />
-          )}
-        </div>
       </div>
     </article>
   );
