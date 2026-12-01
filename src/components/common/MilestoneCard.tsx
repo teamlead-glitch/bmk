@@ -1,6 +1,17 @@
 /* eslint-disable @next/next/no-img-element -- CMS photo and icon (any host, any size) */
 import type { Milestone } from '@/types/timeline';
 
+/** Longest description a card shows (characters, before the "...") */
+const DESC_LIMIT = 180;
+
+/** Long text cut at a word end within the limit, plus "..." */
+function shorten(value: string) {
+  const s = value.replace(/\s+/g, ' ').trim();
+  if (s.length <= DESC_LIMIT) return s;
+  const cut = s.slice(0, DESC_LIMIT + 1).replace(/\s+\S*$/, '').slice(0, DESC_LIMIT);
+  return `${cut.replace(/[\s.,;:]+$/, '')}...`;
+}
+
 /** Timeline milestone card (homepage timeline and About › Our journey).
  *  "is-active" (photo + navy state) is toggled by the parent's scroll/hover logic. */
 export function MilestoneCard({ m }: { m: Milestone }) {
@@ -26,7 +37,7 @@ export function MilestoneCard({ m }: { m: Milestone }) {
       <div className="m-text">
         <p className="m-year">{m.year}</p>
         <p className="m-title">{m.title}</p>
-        {m.description && <p className="m-desc">{m.description}</p>}
+        {m.description && <p className="m-desc">{shorten(m.description)}</p>}
       </div>
     </li>
   );
