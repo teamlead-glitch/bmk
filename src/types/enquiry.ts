@@ -19,6 +19,8 @@ export interface EnquiryInput {
   /** CAPTCHA: the signed token from GET /api/captcha/ and the code the visitor typed */
   captcha_token?: string;
   captcha_answer?: string;
+  /** '1' when the visitor accepted the Privacy Policy and Terms & Conditions (required) */
+  consent?: string;
 }
 
 /** What POST /api/enquiry/ answers; `errors` maps a field name to its message */

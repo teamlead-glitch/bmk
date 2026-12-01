@@ -8,8 +8,9 @@ import type { EnquiryResult } from '@/types/enquiry';
 
 /* ---------- SEND AN ENQUIRY (contact form + enquiry popup) ---------- */
 // POST /api/enquiry/ { type, name, email, phone, company?, country_id?, brands?, subject?, message, product?,
-//                      captcha_token, captcha_answer }
+//                      captcha_token, captcha_answer, consent }
 // The CAPTCHA (GET /api/captcha/) must be right, else 422 with errors.captcha_answer.
+// consent must be '1' (Privacy Policy and Terms & Conditions accepted), else 422 with errors.consent.
 // company is required for distribution, dealership and retail; brands (CMS brand ids) are
 // sent for those types only. Checks the fields, then forwards them to the CMS:
 //  - product enquiry (product slug set): POST {NEXT_PUBLIC_API_URI}/v1/products/{slug}/enquiries (no type)
@@ -49,6 +50,8 @@ export async function POST(request: NextRequest) {
   }
   if (fields.email && !errors.email && !EMAIL.test(fields.email)) errors.email = 'Enter a valid email address.';
   if (fields.phone && !errors.phone && !isPhone(fields.phone)) errors.phone = 'Enter a valid phone number.';
+
+  if (raw.consent !== '1') errors.consent = 'Please accept the Privacy Policy and Terms & Conditions.';
 
   const product = String(raw.product ?? '').trim();
   if (product && !isSlug(product)) return reply({ ok: false, message: ENQUIRY_GENERIC_ERROR }, 400);

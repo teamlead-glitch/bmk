@@ -5,6 +5,7 @@ import { Arrow } from '@/components/common/Arrow';
 import { CheckIcon } from '@/components/common/Icons';
 import { CountryBrandFields } from '@/components/enquiry/CountryBrandFields';
 import { Captcha } from '@/components/enquiry/Captcha';
+import { Consent } from '@/components/enquiry/Consent';
 import { FieldError, Honeypot, useEnquirySubmit } from '@/components/enquiry/useEnquirySubmit';
 import { BRAND_ENQUIRY_TYPES } from '@/constants/enquiry';
 import { trackLead } from '@/lib/gtm';
@@ -81,6 +82,7 @@ export function ContactForm({ subjects }: { subjects: string[] }) {
             <FieldError name="message" idPrefix={ID} errors={errors} />
           </label>
           <Captcha idPrefix={ID} error={errors.captcha_answer} prompt={captchaPrompt} />
+          <Consent idPrefix={ID} errors={errors} fieldProps={fieldProps} />
           {error && (
             <p className="text-sm text-danger" role="alert">
               {error}
