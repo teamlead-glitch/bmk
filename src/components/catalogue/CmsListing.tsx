@@ -101,8 +101,8 @@ export function CmsListing({ data, query = NO_FILTERS }: { data: CmsListingData;
   );
   const facets = (
     <>
-      {showCat && <Facet title="Category" options={data.categories} selected={selC} to={(id) => toggle('cat', id)} divider={data.brands.length > 0} />}
-      {data.brands.length > 0 && <Facet title="Brand" options={data.brands} selected={selB} to={(id) => toggle('brand', id)} />}
+      {data.brands.length > 0 && <Facet title="Brand" options={data.brands} selected={selB} to={(id) => toggle('brand', id)} divider={showCat} />}
+      {showCat && <Facet title="Category" options={data.categories} selected={selC} to={(id) => toggle('cat', id)} />}
     </>
   );
 
