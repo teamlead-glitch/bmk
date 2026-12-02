@@ -1362,13 +1362,20 @@ input[type='search']::-webkit-search-cancel-button {
 }
 .hero-cta {
   color: var(--hero-btn, #fff);
+  background-color: var(--hero-btn-fill, var(--color-ink));
 }
 .hero-cta:hover {
   color: var(--hero-btn-hover, #fff);
+  background-color: var(--hero-btn-fill-hover, var(--color-navy));
 }
+/* The scroll timeline animates only its text and border colour, so the fill needs no !important */
 .hero-partner {
   --arrow: currentColor;
   color: var(--hero-btn2, #fff);
+  background-color: var(--hero-btn2-fill, transparent);
+}
+.hero-partner:hover {
+  background-color: var(--hero-btn2-fill-hover, #fff);
 }
 .hero-partner .arrow-mask {
   transition: transform 0.3s var(--ease-out-expo);

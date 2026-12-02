@@ -21,7 +21,7 @@ export interface HeroSlide {
   mobile?: { src: string; alt: string };
 }
 
-/** Text colours of a slide, picked in the admin; one left empty keeps the design's colour */
+/** Text and button colours of a slide, picked in the admin; one left empty keeps the design's colour */
 export interface HeroColors {
   title?: string;
   tagline?: string;
@@ -30,9 +30,15 @@ export interface HeroColors {
   /** First button (the slide's own link) */
   button?: string;
   buttonHover?: string;
+  /** First button background */
+  buttonFill?: string;
+  buttonFillHover?: string;
   /** Second button ("Partner With Us") */
   secondButton?: string;
   secondButtonHover?: string;
+  /** Second button background (transparent in the design) */
+  secondButtonFill?: string;
+  secondButtonFillHover?: string;
 }
 
 /** Homepage "About BMK Group", from the CMS setting GET /v1/settings/about/home. */

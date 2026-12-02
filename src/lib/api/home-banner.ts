@@ -19,7 +19,20 @@ type CmsSlide = {
   button?: { text?: string | null; url?: string | null } | null;
   /** Hex colours, null when not set */
   colors?: Partial<
-    Record<'title' | 'tagline' | 'subtitle' | 'button_text' | 'button_text_hover' | 'second_button_text' | 'second_button_text_hover', string | null>
+    Record<
+      | 'title'
+      | 'tagline'
+      | 'subtitle'
+      | 'button_text'
+      | 'button_text_hover'
+      | 'button_fill'
+      | 'button_fill_hover'
+      | 'second_button_text'
+      | 'second_button_text_hover'
+      | 'second_button_fill'
+      | 'second_button_fill_hover',
+      string | null
+    >
   > | null;
   images?: { web?: CmsImage; mobile?: CmsImage } | null;
 };
@@ -50,8 +63,12 @@ function toSlide(s: CmsSlide): HeroSlide | null {
       subtitle: hexColor(s.colors?.subtitle),
       button: hexColor(s.colors?.button_text),
       buttonHover: hexColor(s.colors?.button_text_hover),
+      buttonFill: hexColor(s.colors?.button_fill),
+      buttonFillHover: hexColor(s.colors?.button_fill_hover),
       secondButton: hexColor(s.colors?.second_button_text),
       secondButtonHover: hexColor(s.colors?.second_button_text_hover),
+      secondButtonFill: hexColor(s.colors?.second_button_fill),
+      secondButtonFillHover: hexColor(s.colors?.second_button_fill_hover),
     },
     image: { src, alt: String(s.images?.web?.alt ?? '').trim() },
     mobile: mobileSrc ? { src: mobileSrc, alt: String(s.images?.mobile?.alt ?? '').trim() } : undefined,

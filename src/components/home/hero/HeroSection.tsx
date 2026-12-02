@@ -45,7 +45,7 @@ function PartnerButton() {
   );
 }
 
-/** The slide's text colours as CSS variables (globals.css .hero-title, .hero-copy, .hero-cta, .hero-partner);
+/** The slide's text and button colours as CSS variables (globals.css .hero-title, .hero-copy, .hero-cta, .hero-partner);
  *  a colour not set in the admin leaves its variable out, so the design's colour applies */
 const heroVars = (c: HeroColors) =>
   ({
@@ -53,8 +53,12 @@ const heroVars = (c: HeroColors) =>
     '--hero-copy': c.tagline,
     '--hero-btn': c.button,
     '--hero-btn-hover': c.buttonHover,
+    '--hero-btn-fill': c.buttonFill,
+    '--hero-btn-fill-hover': c.buttonFillHover,
     '--hero-btn2': c.secondButton,
     '--hero-btn2-hover': c.secondButtonHover,
+    '--hero-btn2-fill': c.secondButtonFill,
+    '--hero-btn2-fill-hover': c.secondButtonFillHover,
   }) as CSSProperties;
 
 /** Headline, copy and CTAs. Slides bring their own; the first slide's title is the page H1. */
