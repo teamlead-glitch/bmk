@@ -14,9 +14,10 @@ export interface PartnerBrand {
 /** One of BMK's own brands, from GET /v1/settings/own-brands */
 export interface OwnBrand {
   id: string;
-  name: string;
   intro: string;
   logo: string | null;
+  /** Logo alt text from the admin (the card has no title) */
+  logoAlt: string;
   /** Websites, in the admin's order */
   links: { title: string; url: string }[];
 }

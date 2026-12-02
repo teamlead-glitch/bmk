@@ -11,9 +11,8 @@ import type { BrandShowcase, OwnBrand, PartnerBrand } from '@/types/brand';
 
 type CmsOwnBrand = {
   id?: number | string;
-  title?: string | null;
   description?: string | null;
-  logo?: { url?: string | null } | null;
+  logo?: { url?: string | null; alt?: string | null } | null;
   links?: { title?: string | null; url?: string | null }[] | null;
 };
 
@@ -35,15 +34,17 @@ export const getBrandShowcase = cache(async (): Promise<BrandShowcase> => {
     ];
   });
 
+  // No brand title (removed at the client's request): a card is its logo + description
   const own: OwnBrand[] = (ownList ?? []).flatMap((b, i) => {
-    const name = text(b.title);
-    if (!name) return [];
+    const logo = mediaUrl(b.logo?.url);
+    const intro = text(b.description);
+    if (!logo && !intro) return [];
     return [
       {
         id: String(b.id ?? i),
-        name,
-        intro: text(b.description),
-        logo: mediaUrl(b.logo?.url),
+        intro,
+        logo,
+        logoAlt: text(b.logo?.alt),
         links: (b.links ?? []).flatMap((l) => {
           const url = mediaUrl(l.url);
           return url ? [{ title: text(l.title), url }] : [];

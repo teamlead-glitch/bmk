@@ -170,11 +170,10 @@ export function OurBrands({ own, partners, title, intro }: { own: OwnBrand[]; pa
             <article key={b.id} className="ih-card">
               <div className="flex items-center justify-between gap-6">
                 {/* Phones: the logo shrinks to fit beside the tag (a fixed 208px ran out of the card) */}
-                <BrandMark brand={b} className="h-[72px] min-w-0 !max-w-[55%] object-left sm:!max-w-52" />
+                <BrandMark brand={{ name: b.logoAlt, logo: b.logo }} className="h-[72px] min-w-0 !max-w-[55%] object-left sm:!max-w-52" />
                 <span className="brand-tag ml-auto shrink-0">BMK brand</span>
               </div>
               <div className="mt-auto flex flex-col items-start gap-3 pt-16">
-                <h3 className="text-[32px] leading-8 font-semibold">{b.name}</h3>
                 {b.intro && <p className="t-body text-black/50">{b.intro}</p>}
                 {b.links.length > 0 && (
                   <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">

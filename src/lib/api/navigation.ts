@@ -27,7 +27,8 @@ export const getNavData = cache(async (): Promise<NavData> => {
 
   const ownBrands: NavOwnBrand[] = brands.own.map((b) => {
     const url = b.links[0]?.url;
-    return { id: b.id, name: b.name, logo: b.logo, site: url ? { url, label: hostLabel(url) } : null };
+    // The CMS has no brand title any more: the logo alt text names it (alt/aria-label)
+    return { id: b.id, name: b.logoAlt, logo: b.logo, site: url ? { url, label: hostLabel(url) } : null };
   });
 
   return { categories, ownBrands, partnerBrands: brands.partner.map((b) => ({ slug: b.slug, name: b.name, logo: b.logo })), latestBrands };
