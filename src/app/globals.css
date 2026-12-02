@@ -403,13 +403,6 @@
     min-height: clamp(244px, 38vh, 296px);
     gap: clamp(12px, 2.4vh, 24px);
   }
-  /* --m-lines is set by TimelineMotion when the section is taller than the window */
-  .history .milestone .m-desc {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: var(--m-lines, none);
-    overflow: hidden;
-  }
 }
 .milestone .m-bg {
   @apply absolute inset-0 bg-navy opacity-0 transition-opacity duration-500;

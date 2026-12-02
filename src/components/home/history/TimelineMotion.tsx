@@ -62,24 +62,6 @@ export function TimelineMotion() {
       const mm = gsap.matchMedia();
       mm.add('(min-width: 1024px)', () => {
         viewport.scrollLeft = 0;
-        // Keep the whole section (heading + cards) inside one window: when it is too tall,
-        // cut the card descriptions to as many lines as fit (globals.css reads --m-lines)
-        const pinEl = section.querySelector<HTMLElement>('.history-pin')!;
-        const shell = pinEl.firstElementChild as HTMLElement;
-        const descs = [...track.querySelectorAll<HTMLElement>('.m-desc')];
-        const fitCards = () => {
-          section.style.removeProperty('--m-lines');
-          if (!descs.length) return;
-          const cs = getComputedStyle(pinEl);
-          const height = shell.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-          const over = height - window.innerHeight;
-          if (over <= 0) return;
-          const lh = parseFloat(getComputedStyle(descs[0]).lineHeight) || 24;
-          const tallest = Math.max(...descs.map((d) => d.offsetHeight));
-          section.style.setProperty('--m-lines', String(Math.max(2, Math.floor((tallest - over) / lh))));
-        };
-        fitCards();
-        ScrollTrigger.addEventListener('refreshInit', fitCards);
         const distance = () => {
           const cs = getComputedStyle(viewport);
           const inner = viewport.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -103,11 +85,7 @@ export function TimelineMotion() {
           .to(track, { x: () => -distance(), duration: 1 }, 0)
           // Watermarks drift up and fade out as the timeline is scrolled through
           .to(marks, { yPercent: (i: number) => -45 - i * 8, autoAlpha: 0, duration: 0.7, ease: 'power1.in', stagger: 0.05 }, 0.3);
-        return () => {
-          ScrollTrigger.removeEventListener('refreshInit', fitCards);
-          section.style.removeProperty('--m-lines');
-          gsap.set(track, { x: 0 });
-        };
+        return () => gsap.set(track, { x: 0 });
       });
 
       // Cards rise in as the section arrives
